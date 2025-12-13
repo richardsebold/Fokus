@@ -18,7 +18,7 @@ const toquePause = new Audio('sons/pause.mp3')
 const musicaFocoInput = document.querySelector('#alternar-musica');
 const musica = new Audio('sons/luna-rise-part-one.mp3');
 musica.loop = true
-let tempoDecorridoEmSegundos = 1500
+let tempoDecorridoEmSegundos = 15
 let intervaloId = null
 
 
@@ -32,7 +32,7 @@ musicaFocoInput.addEventListener('change', () => {
 })
 
 focoBt.addEventListener('click', () => {
-    tempoDecorridoEmSegundos = 1500
+    tempoDecorridoEmSegundos = 15
     alterarContexto('foco')
     focoBt.classList.add('active')
 }) 
@@ -80,6 +80,11 @@ const contagemRegressiva = () => {
     if (tempoDecorridoEmSegundos <= 0) {
         toqueFinish.play()
         alert('Tempo finalizado')
+        const focoAtivo = html.getAttribute('data-contexto') == 'foco'
+        if (focoAtivo) {
+            const evento = new CustomEvent('focoFinalizado', { bubbles: true })
+            html.dispatchEvent(evento)
+        }
         zerar()
         return
     }
